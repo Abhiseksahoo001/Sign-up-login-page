@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Article Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f6f9;
+    }
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 20px auto;
+      padding: 10px;
+    }
+    .article {
+      display: flex;
+      background: white;
+      margin: 15px 0;
+      border-radius: 8px;
+      box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    .article img {
+      width: 200px;
+      height: 150px;
+      object-fit: cover;
+    }
+    .content {
+      padding: 15px;
+      flex: 1;
+    }
+    .content h2 {
+      margin: 0 0 10px;
+    }
+    .content p {
+      color: #555;
+    }
+    .date {
+      font-size: 14px;
+      color: gray;
+      margin-top: 5px;
+    }
+    a {
+      color: #3498db;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Latest Articles</h1>
+  </header>
+
+  <div class="container" id="articles-container">
+    <!-- Articles will be inserted here by JavaScript -->
+  </div>
+
+  <script>
+    const defaultImage = "";
+
+    const articles = [
+      {
+        title: "AI Revolution in Healthcare",
+        link: "https://www.healthtech.com/ai-healthcare",
+        image: "https://th.bing.com/th/id/OIP.vrTE4X_v_xusDAw8zvJhrAHaHa?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3.jpg",
+         // missing image, will use default
+        date: "2025-08-25",
+        description: "How artificial intelligence is transforming healthcare with smarter diagnostics and treatments."
+      },
+      {
+        title: "Web Development Trends 2025",
+        link: "https://www.webdevtrends.com/2025",
+        image: "https://tse2.mm.bing.net/th/id/OIP.PtRwHX-XhuoMfTxlIVDjEwHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3.jpg", // no image provided
+        date: "2025-08-27",
+        description: "Explore the latest frameworks, tools, and design trends in web development for 2025."
+      },
+      {
+        title: "Space Exploration Updates",
+        link: "https://www.nasa.gov",
+        image: "https://tse3.mm.bing.net/th/id/OIP.GCj6b2-7qeuw0iI5eBUUOAHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3.jpg",
+        date: "2025-08-20",
+        description: "NASA and private companies push forward in space exploration and colonization efforts."
+      },
+      {
+        title: "Sustainable Living Guide",
+        link: "https://www.sustainableliving.org",
+        image: "https://tse2.mm.bing.net/th/id/OIP.N53sA-5ydlBFB_vjHb8YzwHaD4?r=0&rs=1&pid=ImgDetMain&o=7&rm=3.jpg", // missing image, will use default
+        date: "2025-08-26",
+        description: "Tips and strategies for living an eco-friendly lifestyle in today’s fast-paced world."
+      }
+    ];
+
+    // Sort by latest date
+    articles.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+    const container = document.getElementById("articles-container");
+
+    articles.forEach(article => {
+      const articleEl = document.createElement("div");
+      articleEl.className = "article";
+
+      // fallback to default image if empty
+      const imageUrl = article.image && article.image.trim() !== "" ? article.image : defaultImage;
+
+      articleEl.innerHTML = `
+        <a href="${article.link}" target="_blank">
+          <img src="${imageUrl}" alt="${article.title}">
+        </a>
+        <div class="content">
+          <h2><a href="${article.link}" target="_blank">${article.title}</a></h2>
+          <p>${article.description}</p>
+          <div class="date">Published on: ${article.date}</div>
+        </div>
+      `;
+      container.appendChild(articleEl);
+    });
+  </script>
+</body>
+</html>

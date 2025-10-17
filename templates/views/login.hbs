@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Page | Adjusted</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Open Sans", sans-serif;
+    }
+
+  body {
+  background: url('https://static.vecteezy.com/system/resources/previews/029/320/017/non_2x/web-development-mobile-app-app-ai-generated-free-png.png') no-repeat center center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  position: relative;
+}
+
+
+    /* Navbar Styles */
+    nav {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      background: #1b1b1b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      z-index: 10;
+    }
+
+    nav .logo {
+      color: #fff;
+      font-size: 28px;
+      font-weight: 600;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 4px;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      background: #fff;
+      color: #111;
+    }
+
+    /* Login Wrapper */
+    .wrapper {
+      width: 400px;
+      max-width: 90%;
+      padding: 30px;
+      text-align: center;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05); /* translucent glass effect */
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      z-index: 5;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 25px;
+      color: #fff;
+    }
+
+    .input-field {
+      position: relative;
+      margin: 15px 0;
+    }
+
+    .input-field input {
+      width: 100%;
+      padding: 10px 0;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid #ccc;
+      color: #fff;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .input-field label {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      color: #fff;
+      pointer-events: none;
+      transition: 0.15s ease;
+    }
+
+    .input-field input:focus ~ label,
+    .input-field input:valid ~ label {
+      font-size: 0.8rem;
+      top: 10px;
+      transform: translateY(-120%);
+    }
+
+    .forget {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+      margin: 20px 0 30px 0;
+    }
+
+    #remember {
+      accent-color: #fff;
+    }
+
+    .forget label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #000;
+      background: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 2px solid #fff;
+    }
+
+    .register {
+      margin-top: 20px;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+
+    .register a {
+      color: #47b2e4;
+      text-decoration: none;
+    }
+
+    .register a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media screen and (max-width: 480px) {
+      nav {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  {{> navbar }}
+
+  <!-- Login Form -->
+  <div class="wrapper">
+    <form action="/login" method="post">
+      <h2>Login</h2>
+
+      <div class="input-field">
+        <input type="text" name="Email" required / >
+        <label>Email</label>
+      </div>
+
+      <div class="input-field">
+        <input type="password" name="password" required / >
+        <label>Password</label>
+      </div>
+
+      <div class="forget">
+        <label for="remember">
+          <input type="checkbox" id="remember" />
+          Remember me
+        </label>
+        <a href="#">Forgot password?</a>
+      </div>
+
+      <button type="submit">Log In</button>
+
+      <div class="register">
+        Don't have an account? <a href="/register">Register</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

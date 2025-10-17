@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up Page</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Open Sans", sans-serif; }
+    body { background: url('https://static.vecteezy.com/system/resources/previews/029/320/017/non_2x/web-development-mobile-app-app-ai-generated-free-png.png') no-repeat center center/cover;/* black background */; display: flex; flex-direction: column; min-height: 100vh; }
+    nav { width: 100%; background-color: #222; display: flex; justify-content: space-between; align-items: center; padding: 15px 50px; }
+    nav .logo { color: #fff; font-size: 28px; font-weight: 600; }
+    nav ul { list-style: none; display: flex; gap: 20px; }
+    nav ul li a { color: #fff; text-decoration: none; font-weight: 500; padding: 5px 12px; border-radius: 4px; transition: 0.3s; }
+    nav ul li a:hover, nav ul li a.active { background: #fff; color: #111; }
+    .container { flex: 1; display: flex; justify-content: center; align-items: center; padding: 20px; }
+    .wrapper { width: 400px; max-width: 90%; padding: 40px; text-align: center; border-radius: 15px; background-color: rgba(255, 255, 255, 0.05); border: 1px solid #333; box-shadow: 0 8px 32px rgba(0,0,0,0.5); backdrop-filter: blur(10px); }
+    h2 { font-size: 2rem; margin-bottom: 30px; color: #fff; }
+    .input-field { position: relative; margin: 20px 0; }
+    .input-field input { width: 100%; padding: 12px 0; background: transparent; border: none; border-bottom: 2px solid #666; color: #fff; font-size: 16px; outline: none; }
+    .input-field label { position: absolute; top: 50%; left: 0; transform: translateY(-50%); color: #fff; pointer-events: none; transition: 0.15s ease; }
+    .input-field input:focus ~ label, .input-field input:valid ~ label { font-size: 0.8rem; top: 10px; transform: translateY(-120%); }
+    .checkbox-field { display: flex; align-items: center; gap: 10px; margin: 15px 0 25px 0; color: #fff; font-size: 0.9rem; }
+    #terms { accent-color: #fff; }
+    button { width: 100%; padding: 14px; font-size: 16px; font-weight: 600; color: #000; background: #fff; border: none; border-radius: 8px; cursor: pointer; transition: 0.3s ease; }
+    button:hover { background: rgba(255, 255, 255, 0.15); color: #fff; border: 2px solid #fff; }
+    .login-link { margin-top: 20px; color: #fff; font-size: 0.9rem; }
+    .login-link a { color: #47b2e4; text-decoration: none; }
+    .login-link a:hover { text-decoration: underline; }
+    @media screen and (max-width: 480px) { nav { flex-direction: column; gap: 10px; } .wrapper { padding: 30px 20px; } }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">MyApp</div>
+    <ul>
+      <li><a href="/" class="active">Home</a></li>
+      <li><a href="/login">Login</a></li>
+      <li><a href="/register">Register</a></li>
+    </ul>
+  </nav>
+
+  <!-- Centered Sign Up Form -->
+  <div class="container">
+    <div class="wrapper">
+      <form action="/register" method="post">
+        <h2>Create Account</h2>
+
+        <div class="input-field">
+          <input type="text" name="fullname" required />
+          <label>Full Name</label>
+        </div>
+
+        <div class="input-field">
+          <input type="email" name="Email" required />
+          <label>Email</label>
+        </div>
+
+        <div class="input-field">
+          <input type="password" name="password" required />
+          <label>Password</label>
+        </div>
+
+        <div class="input-field">
+          <input type="password" name="confirm_password" required />
+          <label>Confirm Password</label>
+        </div>
+
+        <div class="checkbox-field">
+          <input type="checkbox" id="terms" required />
+          <label for="terms">I agree to the <a href="#">Terms & Conditions</a></label>
+        </div>
+
+        <button type="submit">Sign Up</button>
+
+        <div class="login-link">
+          Already have an account? <a href="/login">Login</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
